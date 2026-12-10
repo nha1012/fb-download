@@ -1,0 +1,33 @@
+{
+  "name": "fb-download",
+  "version": "1.0.0",
+  "description": "Web app to extract and download Facebook Reels in HD/SD",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "keywords": [
+    "facebook",
+    "reel",
+    "downloader",
+    "typescript",
+    "express"
+  ],
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "express": "^5.2.1",
+    "ffmpeg-static": "^5.3.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "@types/qrcode": "^1.5.6",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  }
+}

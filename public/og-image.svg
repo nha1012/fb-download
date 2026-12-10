@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#fafafa"/>
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+  <rect x="120" y="128" width="76" height="76" rx="18" fill="#18181b"/>
+  <path d="M174 174v8a4 4 0 0 1-4 4h-24a4 4 0 0 1-4-4v-8" stroke="#fafafa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="148 164 158 174 168 164" stroke="#fafafa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="158" y1="174" x2="158" y2="146" stroke="#fafafa" stroke-width="4" stroke-linecap="round"/>
+  <text x="220" y="164" font-family="Inter, system-ui, sans-serif" font-size="38" font-weight="700" fill="#09090b">Tải Video Nhanh</text>
+  <text x="220" y="200" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="500" fill="#71717a">Công cụ tải video Facebook Reel &amp; TikTok miễn phí</text>
+  <text x="120" y="295" font-family="Inter, system-ui, sans-serif" font-size="48" font-weight="700" fill="#09090b">Tải Video Full HD 1080p</text>
+  <text x="120" y="352" font-family="Inter, system-ui, sans-serif" font-size="48" font-weight="700" fill="#09090b">Không Logo · Tách Nhạc MP3</text>
+  <rect x="120" y="410" width="210" height="52" rx="10" fill="#18181b"/>
+  <text x="225" y="443" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" fill="#fafafa">Facebook Reel</text>
+  <rect x="350" y="410" width="220" height="52" rx="10" fill="#f4f4f5" stroke="#e4e4e7" stroke-width="2"/>
+  <text x="460" y="443" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" fill="#18181b">TikTok No-Logo</text>
+  <rect x="590" y="410" width="170" height="52" rx="10" fill="#f4f4f5" stroke="#e4e4e7" stroke-width="2"/>
+  <text x="675" y="443" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600" fill="#18181b">MP3 Audio</text>
+</svg>

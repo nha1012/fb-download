@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#18181b"/>
+  <path d="M44 38v6a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4v-6" stroke="#fafafa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="24 30 32 38 40 30" stroke="#fafafa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="32" y1="38" x2="32" y2="16" stroke="#fafafa" stroke-width="4" stroke-linecap="round"/>
+</svg>

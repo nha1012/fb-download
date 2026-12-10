@@ -1,0 +1,16 @@
+{
+  "name": "Tải Video Nhanh — Facebook & TikTok",
+  "short_name": "Tải Video Nhanh",
+  "description": "Công cụ tải video Facebook Reel, Facebook Watch và TikTok không logo chất lượng Full HD 1080p, hỗ trợ tách nhạc MP3 miễn phí.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#18181b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
