@@ -27,19 +27,29 @@ export interface CleanVideoOptions {
   resampleAudio?: boolean;
 }
 
-/** Extracts video resolution (width and height) via FFmpeg stderr probe. */
+/** Extracts effective display video resolution (accounting for rotation) via FFmpeg stderr probe. */
 async function getVideoDimensions(
   inputPath: string,
   ffmpegBin: string
 ): Promise<{ width: number; height: number }> {
   return new Promise((resolve) => {
-    execFile(ffmpegBin, ['-i', inputPath], (err, _stdout, stderr) => {
-      const match = (stderr || '').match(/Stream.*Video:.*,\s*(\d{2,5})x(\d{2,5})/);
+    execFile(ffmpegBin, ['-i', inputPath], { maxBuffer: 2 * 1024 * 1024 }, (_err, _stdout, stderr) => {
+      const output = stderr || '';
+      const match = output.match(/Stream.*Video:.*,\s*(\d{2,5})x(\d{2,5})/);
       if (match) {
-        resolve({
-          width: parseInt(match[1], 10),
-          height: parseInt(match[2], 10),
-        });
+        let width = parseInt(match[1], 10);
+        let height = parseInt(match[2], 10);
+        // FFmpeg auto-rotates frames before applying -vf filters; swap dims for ±90°/270° rotation
+        const rotMatch =
+          output.match(/displaymatrix:\s*rotation\s+of\s+(-?\d+(?:\.\d+)?)\s+degrees/i) ||
+          output.match(/rotate\s*:\s*(-?\d+)/i);
+        if (rotMatch) {
+          const deg = Math.abs(Math.round(parseFloat(rotMatch[1]))) % 360;
+          if (deg === 90 || deg === 270) {
+            [width, height] = [height, width];
+          }
+        }
+        resolve({ width, height });
       } else {
         resolve({ width: 1080, height: 1920 });
       }
@@ -182,11 +192,15 @@ export async function cleanVideoFile(
           }
         }
 
-        // Keep inside boundaries with 1px safety margin
-        boxX = Math.max(0, Math.min(boxX, width - boxW - 1));
-        boxY = Math.max(0, Math.min(boxY, height - boxH - 1));
+        // Keep strictly inside boundaries with >=1px border on all 4 sides (required by FFmpeg delogo)
+        boxW = Math.max(4, Math.min(boxW, Math.max(4, width - 3)));
+        boxH = Math.max(4, Math.min(boxH, Math.max(4, height - 3)));
+        boxX = Math.max(1, Math.min(boxX, width - boxW - 1));
+        boxY = Math.max(1, Math.min(boxY, height - boxH - 1));
 
-        vfParts.push(`delogo=x=${boxX}:y=${boxY}:w=${boxW}:h=${boxH}`);
+        if (width >= 16 && height >= 16) {
+          vfParts.push(`delogo=x=${boxX}:y=${boxY}:w=${boxW}:h=${boxH}`);
+        }
       }
 
       if (cropBorder) {
@@ -210,7 +224,7 @@ export async function cleanVideoFile(
       if (resampleAudio) {
         ffmpegArgs.push(
           '-af',
-          'asetrate=44100*1.0005,aresample=44100,atempo=1/1.0005',
+          'aresample=44100,asetrate=44100*1.0005,aresample=44100,atempo=1/1.0005',
           '-c:a',
           'aac',
           '-b:a',
@@ -243,13 +257,19 @@ export async function cleanVideoFile(
 
       try {
         await execFileAsync(ffmpegBin, ffmpegArgs, {
-          timeout: 90_000,
+          timeout: 180_000,
+          maxBuffer: 10 * 1024 * 1024,
           signal: controller.signal,
         });
       } catch (err) {
         if (controller.signal.aborted) {
           return;
         }
+        const stderrTail =
+          err && typeof err === 'object' && 'stderr' in err && typeof err.stderr === 'string'
+            ? err.stderr.slice(-800)
+            : String(err);
+        console.error('[cleanVideoFile] FFmpeg error:', stderrTail);
         throw new AppError(
           'Không thể xử lý file video. File tải lên có thể bị hỏng hoặc định dạng không hợp lệ.',
           400,

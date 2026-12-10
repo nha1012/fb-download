@@ -1002,7 +1002,19 @@ function handleCleanerFileSelect(file) {
   cleanerResultPanel?.classList.add('hidden');
 }
 
-cleanerDropzone?.addEventListener('click', () => cleanerFileInput?.click());
+cleanerFileInput?.addEventListener('click', (e) => e.stopPropagation());
+
+cleanerDropzone?.addEventListener('click', (e) => {
+  if (e.target === cleanerFileInput) return;
+  cleanerFileInput?.click();
+});
+
+cleanerDropzone?.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    cleanerFileInput?.click();
+  }
+});
 
 cleanerDropzone?.addEventListener('dragover', (e) => {
   e.preventDefault();
